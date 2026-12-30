@@ -292,19 +292,20 @@ export function HomePage() {
 
             {ABOUT_SECTION.photo && (
               <div className="md:col-span-4 flex md:justify-end">
-                <div className="relative w-44 sm:w-48 aspect-[4/5] overflow-hidden border border-white/10 bg-[#070A14]">
+                <div className="relative w-52 sm:w-56 flex items-end justify-center">
+                  {/* Subtle ambient rim glow behind silhouette matching 3D prism */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-4 rounded-full blur-2xl opacity-55"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 38% 35%, rgba(255,122,77,0.22) 0%, rgba(190,242,100,0.16) 52%, transparent 78%)',
+                    }}
+                  />
                   <img
                     src={ABOUT_SECTION.photo}
                     alt={PORTFOLIO_PROFILE.name}
-                    className="h-full w-full object-cover object-top grayscale-[35%] contrast-[1.06] brightness-[0.94] transition-all duration-500 hover:grayscale-0 hover:brightness-100"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        'linear-gradient(to top, rgba(3,4,10,0.78) 0%, rgba(3,4,10,0.12) 45%, rgba(3,4,10,0.22) 100%)',
-                    }}
+                    className="relative z-10 w-full h-auto object-contain select-none contrast-[1.06] brightness-[0.92] saturate-[0.82] transition-all duration-500 hover:brightness-100 hover:saturate-100"
                   />
                 </div>
               </div>
