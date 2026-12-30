@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Minus, Plus } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Github, Linkedin, Minus, Plus } from 'lucide-react'
 import {
   ABOUT_SECTION,
   CAPABILITIES,
@@ -55,21 +55,27 @@ export function HomePage() {
   const socials = [
     {
       name: 'GitHub',
-      handle: 'darkbits018',
-      note: 'Repositories, prototypes, and hardware tools',
+      handle: '@darkbits018',
       url: PORTFOLIO_PROFILE.links.github,
+      accent: 'hover:border-[#BEF264]/70 hover:shadow-[0_0_24px_-6px_rgba(190,242,100,0.35)]',
+      dot: 'bg-[#BEF264]',
+      Icon: Github,
     },
     {
       name: 'LinkedIn',
-      handle: 'abhaygp',
-      note: 'Career timeline and professional background',
+      handle: '@abhaygp',
       url: PORTFOLIO_PROFILE.links.linkedin,
+      accent: 'hover:border-[#FF7A4D]/70 hover:shadow-[0_0_24px_-6px_rgba(255,122,77,0.35)]',
+      dot: 'bg-[#FF7A4D]',
+      Icon: Linkedin,
     },
     {
       name: 'DEV',
-      handle: 'holygrimm',
-      note: 'Technical write-ups and retrospective notes',
+      handle: '@holygrimm',
       url: PORTFOLIO_PROFILE.links.dev,
+      accent: 'hover:border-[#BEF264]/70 hover:shadow-[0_0_24px_-6px_rgba(190,242,100,0.35)]',
+      dot: 'bg-[#BEF264]',
+      Icon: BookOpen,
     },
   ]
 
@@ -203,38 +209,34 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* COMPACT SOCIALS STRIP (ABOVE WRITING) */}
+      {/* COMPACT OBSIDIAN-GLASS SOCIALS BAR (ABOVE WRITING) */}
       <section
         id="socials"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-10 space-y-5"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-8"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-3 max-w-3xl">
-          <h2 className="font-cormorant font-normal text-3xl sm:text-4xl leading-none tracking-tight text-[#F1F5FB]">
-            Socials
-          </h2>
-          <p className="text-xs text-[#BEF264]">Around the web</p>
-        </div>
+        <div className="max-w-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-white/[0.08] py-5">
+          <div className="flex items-center gap-3 shrink-0">
+            <h2 className="font-cormorant text-2xl sm:text-3xl text-[#F1F5FB]">Socials</h2>
+            <span className="text-xs text-[#A8B3C9]">Find me online</span>
+          </div>
 
-        <div className="max-w-3xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] border-y border-white/[0.08]">
-          {socials.map((item, idx) => (
-            <a
-              key={item.name}
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-              className={`py-4 flex items-center justify-between gap-3 group ${
-                idx === 0 ? 'sm:pr-6' : idx === 1 ? 'sm:px-6' : 'sm:pl-6'
-              }`}
-            >
-              <div>
-                <h3 className="font-cormorant text-2xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
-                  {item.name}
-                </h3>
-                <p className="text-xs text-[#A8B3C9]">@{item.handle}</p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-[#FF7A4D] group-hover:text-[#F1F5FB] transition-colors shrink-0" />
-            </a>
-          ))}
+          <div className="flex flex-wrap items-center gap-3">
+            {socials.map(({ name, handle, url, accent, dot, Icon }) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className={`group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-[#070A14]/80 backdrop-blur-md px-4 py-2 text-xs transition-all duration-200 hover:-translate-y-0.5 ${accent}`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+                <Icon className="w-3.5 h-3.5 text-[#E4E9F2]" />
+                <span className="font-medium text-[#F1F5FB]">{name}</span>
+                <span className="text-[#A8B3C9] hidden md:inline">{handle}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#A8B3C9] group-hover:text-[#F1F5FB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
