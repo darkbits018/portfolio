@@ -272,10 +272,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SHORT ABOUT ME (ABOVE CAPABILITIES) */}
+      {/* ABOUT & CAPABILITIES */}
       <section
         id="about"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-8"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-12"
       >
         <div className="max-w-2xl space-y-3">
           <p className="text-sm font-medium text-[#FF7A4D]">{PORTFOLIO_PROFILE.name}</p>
@@ -294,27 +294,23 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </section>
 
-      {/* CAPABILITIES */}
-      <section
-        id="practice"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-12"
-      >
-        <div className="max-w-2xl space-y-3">
-          <p className="text-sm font-medium text-[#BEF264]">Core stack</p>
-          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
-            Capabilities
-          </h2>
-        </div>
+        <div className="max-w-4xl border-t border-white/[0.08] pt-10 space-y-8">
+          <div className="space-y-1">
+            <p className="text-xs font-medium text-[#BEF264]">Core stack</p>
+            <h3 className="font-cormorant font-normal text-3xl sm:text-4xl leading-none text-[#F1F5FB]">
+              Capabilities
+            </h3>
+          </div>
 
-        <div className="max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-white/[0.08] pt-10">
-          {CAPABILITIES.map((cap) => (
-            <div key={cap.category} className="space-y-2">
-              <h3 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h3>
-              <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {CAPABILITIES.map((cap) => (
+              <div key={cap.category} className="space-y-2">
+                <h4 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h4>
+                <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

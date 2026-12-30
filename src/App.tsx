@@ -56,12 +56,6 @@ function PortfolioLayout() {
             <Link to="/#about" className="hidden sm:inline hover:text-[#E4E9F2] transition-colors">
               About
             </Link>
-            <Link
-              to="/#practice"
-              className="hidden md:inline hover:text-[#E4E9F2] transition-colors"
-            >
-              Capabilities
-            </Link>
             <Link to="/#contact" className="hover:text-[#BEF264] transition-colors">
               Contact
             </Link>
