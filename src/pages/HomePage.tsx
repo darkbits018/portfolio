@@ -289,13 +289,16 @@ export function HomePage() {
             {ABOUT_SECTION.summary}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {CAPABILITIES.map((cap) => (
-              <div key={cap.category} className="space-y-2">
-                <h3 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h3>
-                <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
-              </div>
-            ))}
+          <div className="space-y-6">
+            <h3 className="text-sm font-medium text-[#F1F5FB]">Capabilities</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+              {CAPABILITIES.map((cap) => (
+                <div key={cap.category} className="space-y-2">
+                  <h4 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h4>
+                  <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
