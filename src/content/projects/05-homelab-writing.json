@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "id": "homelab-writing",
+  "title": "Homelab & Technical Writing",
+  "status": "Ongoing",
+  "draft": false,
+  "problem": "Self-host experimental infrastructure on salvaged hardware and document practical engineering lessons in public.",
+  "approach": "Repurposed Dell hardware running Ubuntu and Docker services behind Tailscale and Nginx Proxy Manager, paired with long-form DEV articles.",
+  "image": "",
+  "stack": ["Ubuntu", "Docker", "Tailscale", "Nginx Proxy Manager", "DEV"],
+  "links": [
+    {
+      "label": "DEV profile",
+      "url": "https://dev.to/holygrimm"
+    }
+  ]
+}

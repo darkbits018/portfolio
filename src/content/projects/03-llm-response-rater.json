@@ -1,0 +1,21 @@
+{
+  "order": 3,
+  "id": "llm-response-rater",
+  "title": "LLM Response Rater",
+  "status": "2025 Capstone",
+  "draft": false,
+  "problem": "Evaluate chatbot responses systematically using a structured LLM-as-judge pipeline rather than ad-hoc manual checks.",
+  "approach": "Automated scoring workflow combining Gemini judge prompts and OASST1 conversation data, documented end-to-end for the Google GenAI Intensive.",
+  "image": "",
+  "stack": ["Gemini", "OASST1", "Structured Evaluation", "Python"],
+  "links": [
+    {
+      "label": "DEV walkthrough",
+      "url": "https://dev.to/holygrimm/auto-evaluating-chatbots-with-genai-the-pipeline-the-prompts-and-the-proof-3kj5"
+    },
+    {
+      "label": "Kaggle notebook",
+      "url": "https://www.kaggle.com/code/abhaypatgar/llm-response-rater"
+    }
+  ]
+}

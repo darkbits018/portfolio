@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#03040A" />
+  <radialGradient id="g1" cx="78%" cy="38%" r="48%">
+    <stop offset="0%" stop-color="#BEF264" stop-opacity="0.18" />
+    <stop offset="55%" stop-color="#FF7A4D" stop-opacity="0.08" />
+    <stop offset="100%" stop-color="#03040A" stop-opacity="0" />
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#g1)" />
+  <!-- Stylized 3D prism cluster motif on right -->
+  <g transform="translate(860 315)">
+    <polygon points="0,-165 142,-82 142,82 0,165 -142,82 -142,-82" fill="#0B0F1A" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" />
+    <polygon points="0,-165 142,-82 0,0 -142,-82" fill="#141B2D" stroke="#BEF264" stroke-width="3" />
+    <polygon points="-142,-82 0,0 0,165 -142,82" fill="#090D17" stroke="#FF7A4D" stroke-width="3" />
+    <polygon points="0,0 142,-82 142,82 0,165" fill="#101524" stroke="#BEF264" stroke-width="3" />
+  </g>
+  <text x="90" y="210" fill="#BEF264" font-family="sans-serif" font-size="24" font-weight="500">
+    Python Backend Engineer · Applied AI Systems
+  </text>
+  <text x="90" y="305" fill="#F1F5FB" font-family="Georgia, serif" font-size="84">
+    Abhay Patgar
+  </text>
+  <text x="90" y="375" fill="#A8B3C9" font-family="sans-serif" font-size="28">
+    Systems shaped in code — Bengaluru, India
+  </text>
+  <text x="90" y="510" fill="#FF7A4D" font-family="sans-serif" font-size="22">
+    abhaygp18.dev@gmail.com
+  </text>
+</svg>

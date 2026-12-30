@@ -38,7 +38,7 @@ function PortfolioLayout() {
             {PORTFOLIO_PROFILE.name}
           </Link>
 
-          <nav className="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm text-[#A8B3C9]">
+          <nav className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#A8B3C9]">
             <Link
               to="/work-experience"
               className={`transition-colors whitespace-nowrap ${
@@ -53,8 +53,11 @@ function PortfolioLayout() {
             <Link to="/#writing" className="hover:text-[#E4E9F2] transition-colors">
               Writing
             </Link>
-            <Link to="/#practice" className="hidden sm:inline hover:text-[#E4E9F2] transition-colors">
+            <Link to="/#practice" className="hidden md:inline hover:text-[#E4E9F2] transition-colors">
               Capabilities
+            </Link>
+            <Link to="/#about" className="hidden sm:inline hover:text-[#E4E9F2] transition-colors">
+              About
             </Link>
             <Link to="/#contact" className="hover:text-[#BEF264] transition-colors">
               Links
@@ -79,10 +82,28 @@ function PortfolioLayout() {
           <p className="font-cormorant text-2xl text-[#F1F5FB]">{PORTFOLIO_PROFILE.name}</p>
           <p className="text-sm text-[#A8B3C9]">{PORTFOLIO_PROFILE.headline}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-7">
+        <div className="flex flex-wrap items-center gap-6 sm:gap-7">
+          {PORTFOLIO_PROFILE.email && (
+            <a
+              href={`mailto:${PORTFOLIO_PROFILE.email}`}
+              className="text-[#E4E9F2] hover:text-[#BEF264] transition-colors"
+            >
+              {PORTFOLIO_PROFILE.email}
+            </a>
+          )}
           <Link to="/work-experience" className="hover:text-[#FF7A4D] transition-colors">
             Work Experience
           </Link>
+          {PORTFOLIO_PROFILE.resumeUrl && (
+            <a
+              href={PORTFOLIO_PROFILE.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#BEF264] transition-colors"
+            >
+              Résumé
+            </a>
+          )}
           <a
             href={PORTFOLIO_PROFILE.links.github}
             target="_blank"

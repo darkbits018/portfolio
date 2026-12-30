@@ -1,0 +1,301 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Site Profile & About
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: heroLead
+        label: Hero Display Title
+        type: string
+        required: true
+      - name: heroCopy
+        label: Hero Copy
+        type: text
+        required: true
+      - name: email
+        label: Contact Email
+        type: string
+      - name: resumeUrl
+        label: Résumé PDF or URL (optional)
+        type: string
+      - name: github
+        label: GitHub URL
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: dev
+        label: DEV Profile URL
+        type: string
+      - name: aboutSummary
+        label: About Me Summary
+        type: text
+        required: true
+      - name: aboutInterests
+        label: Outside Work / Interests
+        type: string
+        list: true
+      - name: capabilities
+        label: Capabilities
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Category
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+
+  - name: experience
+    label: Work Experience, Education & Certs
+    type: file
+    path: src/content/experience.json
+    format: json
+    fields:
+      - name: company
+        label: Company Name
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: roles
+        label: Roles at Company
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Role Title
+            type: string
+            required: true
+          - name: period
+            label: Period
+            type: string
+            required: true
+          - name: summary
+            label: Role Summary (optional)
+            type: text
+          - name: stack
+            label: Stack (optional)
+            type: string
+            list: true
+      - name: items
+        label: Core Production Systems
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+            required: true
+          - name: title
+            label: System Title
+            type: string
+            required: true
+          - name: badge
+            label: Ownership Badge
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+          - name: architecture
+            label: Architecture Details
+            type: text
+            required: true
+          - name: stack
+            label: Stack
+            type: string
+            list: true
+      - name: highlights
+        label: Selected Engineering Work
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+      - name: education
+        label: Education
+        type: object
+        fields:
+          - name: degree
+            label: Degree
+            type: string
+            required: true
+          - name: institution
+            label: Institution
+            type: string
+            required: true
+          - name: period
+            label: Period
+            type: string
+            required: true
+      - name: publications
+        label: Publications
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Paper Title
+            type: string
+            required: true
+          - name: venue
+            label: Journal / Year
+            type: string
+            required: true
+          - name: url
+            label: Paper URL
+            type: string
+          - name: note
+            label: Note
+            type: text
+      - name: certifications
+        label: Certifications & Coursework
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: issuer
+            label: Issuer / Year
+            type: string
+            required: true
+          - name: url
+            label: Certificate URL (optional)
+            type: string
+
+  - name: projects
+    label: Personal Builds & Hardware
+    type: collection
+    path: src/content/projects
+    format: json
+    filename: "{fields.order}-{fields.id}.json"
+    view:
+      fields: [title, status, order, draft]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Sort Order
+        type: number
+        default: 10
+      - name: id
+        label: Slug ID
+        type: string
+        required: true
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: string
+        required: true
+      - name: draft
+        label: Draft (hide from live site)
+        type: boolean
+        default: false
+      - name: problem
+        label: Problem
+        type: text
+        required: true
+      - name: approach
+        label: Approach
+        type: text
+        required: true
+      - name: image
+        label: Screenshot / Bench Photo (optional)
+        type: image
+      - name: stack
+        label: Stack Tags
+        type: string
+        list: true
+      - name: links
+        label: Project Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link Label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+  - name: writing
+    label: Technical Writing
+    type: collection
+    path: src/content/writing
+    format: json
+    filename: "{fields.order}-{fields.id}.json"
+    view:
+      fields: [title, context, order, draft]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Sort Order
+        type: number
+        default: 10
+      - name: id
+        label: Slug ID
+        type: string
+        required: true
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+      - name: context
+        label: Context (e.g. DEV · 2025)
+        type: string
+        required: true
+      - name: draft
+        label: Draft (hide from live site)
+        type: boolean
+        default: false
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: url
+        label: Article URL
+        type: string
+        required: true

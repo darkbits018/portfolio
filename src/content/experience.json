@@ -1,0 +1,80 @@
+{
+  "company": "Rayabhari Technologies Pvt. Ltd.",
+  "location": "Bengaluru, India",
+  "roles": [
+    {
+      "title": "AI Backend Developer",
+      "period": "Oct 2024 – Present",
+      "summary": "End-to-end ownership of multi-tenant AI infrastructure, relational database architecture, async worker pipelines, and production support.",
+      "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker Compose"]
+    },
+    {
+      "title": "Machine Learning Intern",
+      "period": "Sep – Oct 2023",
+      "summary": "Built a Flask inference backend integrated with a Flutter image-recognition application and TensorFlow image-processing pipeline.",
+      "stack": ["Python", "Flask", "TensorFlow", "Flutter"]
+    }
+  ],
+  "items": [
+    {
+      "id": "multi-tenant-ai",
+      "title": "Multi-Tenant AI Platform",
+      "badge": "0-to-Deployment",
+      "summary": "Built from zero to deployment with tenant-specific knowledge bases, retrieval-augmented generation (RAG), and configurable AI agents.",
+      "architecture": "Python/FastAPI services backed by PostgreSQL, Redis, and Celery background workers, packaged and maintained as a Docker Compose production stack.",
+      "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker Compose", "RAG"]
+    },
+    {
+      "id": "education-platform",
+      "title": "Education Platform",
+      "badge": "Full Backend & DB Ownership",
+      "summary": "Full backend and database ownership across structured question banks, mock exams, and longitudinal student progress workflows.",
+      "architecture": "Relational PostgreSQL schema design paired with Python APIs and asynchronous Redis/Celery task execution for assessment and scoring flows.",
+      "stack": ["Python APIs", "PostgreSQL", "Redis", "Celery", "Data Modelling"]
+    }
+  ],
+  "highlights": [
+    {
+      "title": "OpenSearch SIEM",
+      "description": "FastAPI retrieval service over OpenSearch to simplify access to SIEM log data and visualization."
+    },
+    {
+      "title": "Embedding Benchmarks",
+      "description": "Systematic benchmarking of retrieval embedding models to guide production RAG quality."
+    },
+    {
+      "title": "PEFT / LoRA",
+      "description": "Hands-on parameter-efficient fine-tuning experiments under constrained GPU budgets."
+    }
+  ],
+  "education": {
+    "degree": "B.E., Computer Science and Engineering",
+    "institution": "City Engineering College, Bengaluru",
+    "period": "2020 – 2024"
+  },
+  "publications": [
+    {
+      "title": "Online Blockchain based Certificate Generation and Validation System",
+      "venue": "JETIR (JETIRGG06071) · 2024",
+      "url": "https://www.jetir.org/papers/JETIRGG06071.pdf",
+      "note": "Co-authored research publication."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Google 5-Day GenAI Intensive",
+      "issuer": "Google · 2025",
+      "url": ""
+    },
+    {
+      "title": "Google Cybersecurity Coursework",
+      "issuer": "Google",
+      "url": ""
+    },
+    {
+      "title": "Linux & SQL Systems Learning",
+      "issuer": "Coursework & self-hosted practice",
+      "url": ""
+    }
+  ]
+}

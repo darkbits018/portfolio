@@ -1,0 +1,12 @@
+{
+  "order": 4,
+  "id": "meteor-350-display",
+  "title": "Meteor 350 Smart Display",
+  "status": "Hardware Bring-Up",
+  "draft": false,
+  "problem": "Design a custom circular smart gauge for a Royal Enfield Meteor 350 aimed at glanceable navigation and media cues.",
+  "approach": "Embedded display bring-up pairing an ESP32-S3 with a round GC9A01 TFT screen, rotary input exploration, and bench simulation experiments.",
+  "image": "",
+  "stack": ["ESP32-S3", "GC9A01 TFT", "Embedded C/Python"],
+  "links": []
+}

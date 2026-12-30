@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Minus, Plus } from 'lucide-react'
 import {
+  ABOUT_SECTION,
   CAPABILITIES,
   INDEPENDENT_BUILDS,
   PORTFOLIO_PROFILE,
@@ -11,7 +12,7 @@ import { useLenisGsap } from '../hooks/useLenisGsap'
 
 export function HomePage() {
   const scopeRef = useRef<HTMLDivElement | null>(null)
-  const [expandedId, setExpandedId] = useState<string>(INDEPENDENT_BUILDS[0].id)
+  const [expandedId, setExpandedId] = useState<string>(INDEPENDENT_BUILDS[0]?.id ?? '')
   const { hash } = useLocation()
 
   useLenisGsap(scopeRef, ({ gsap }) => {
@@ -78,6 +79,24 @@ export function HomePage() {
             >
               Work Experience
             </Link>
+            {PORTFOLIO_PROFILE.email && (
+              <a
+                href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                className="text-[#A8B3C9] hover:text-[#F1F5FB] transition-colors"
+              >
+                {PORTFOLIO_PROFILE.email}
+              </a>
+            )}
+            {PORTFOLIO_PROFILE.resumeUrl && (
+              <a
+                href={PORTFOLIO_PROFILE.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#A8B3C9] hover:text-[#BEF264] transition-colors"
+              >
+                Résumé
+              </a>
+            )}
             <a
               href={PORTFOLIO_PROFILE.links.github}
               target="_blank"
@@ -143,13 +162,20 @@ export function HomePage() {
                 </button>
 
                 {isOpen && (
-                  <div className="space-y-2.5 pt-4 pl-1">
+                  <div className="space-y-3 pt-4 pl-1">
                     <p className="text-base leading-relaxed text-[#E4E9F2] max-w-[58ch]">
                       {build.problem}
                     </p>
                     <p className="text-sm leading-relaxed text-[#B6C0D4] max-w-[58ch]">
                       {build.approach}
                     </p>
+                    {build.image && (
+                      <img
+                        src={build.image}
+                        alt={build.title}
+                        className="mt-3 max-h-72 w-auto border border-white/10 object-cover"
+                      />
+                    )}
                     <div className="flex flex-wrap items-center gap-5 text-sm pt-1">
                       <span className="text-[#BEF264] font-medium">{build.stack.join(', ')}</span>
                       {build.links?.map((link) => (
@@ -223,6 +249,30 @@ export function HomePage() {
               <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* SHORT ABOUT ME */}
+      <section
+        id="about"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-8"
+      >
+        <div className="max-w-2xl space-y-3">
+          <p className="text-sm font-medium text-[#FF7A4D]">{PORTFOLIO_PROFILE.name}</p>
+          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
+            About
+          </h2>
+        </div>
+
+        <div className="max-w-3xl border-t border-white/[0.08] pt-8 space-y-6">
+          <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
+            {ABOUT_SECTION.summary}
+          </p>
+          <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#A8B3C9]">
+            {ABOUT_SECTION.interests.map((interest) => (
+              <span key={interest}>{interest}</span>
+            ))}
+          </div>
         </div>
       </section>
     </div>

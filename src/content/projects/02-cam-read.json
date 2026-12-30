@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "id": "cam-read",
+  "title": "cam-read",
+  "status": "Experimental",
+  "draft": false,
+  "problem": "Recover photographs from a legacy JVC GC-A33 digital camera without relying on aging Windows XP software or fragile VM USB passthrough.",
+  "approach": "Python CLI and GUI exploring TShark USB capture replay for raw JPEG extraction alongside a direct PyUSB/libusb path and Pillow frame inspection.",
+  "image": "",
+  "stack": ["Python", "TShark", "PyUSB", "libusb", "Pillow"],
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/darkbits018/cam-read"
+    }
+  ]
+}

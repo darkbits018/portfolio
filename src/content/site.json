@@ -1,0 +1,37 @@
+{
+  "name": "Abhay Patgar",
+  "location": "Bengaluru, India",
+  "headline": "Python Backend Engineer | Applied AI Systems",
+  "heroLead": "Systems shaped in code",
+  "heroCopy": "I build Python backend services and AI-powered applications, from API design and database architecture to deployment and production support. I also experiment with open-source AI, embedded systems and reverse engineering.",
+  "email": "abhaygp18.dev@gmail.com",
+  "resumeUrl": "",
+  "github": "https://github.com/darkbits018",
+  "linkedin": "https://www.linkedin.com/in/abhaygp",
+  "dev": "https://dev.to/holygrimm",
+  "aboutSummary": "I'm Abhay Patgar, a Bengaluru-based Python backend engineer focused on API design, asynchronous processing, retrieval-augmented AI systems, and taking services from initial architecture to production. Outside work, I tinker with open-source AI, retro hardware recovery, embedded microcontroller builds, motorcycles, and Japanese study.",
+  "aboutInterests": [
+    "Open-source AI & evaluation tooling",
+    "Retro hardware & USB reverse engineering",
+    "Embedded microcontroller displays",
+    "Self-hosted homelab & technical writing"
+  ],
+  "capabilities": [
+    {
+      "category": "Backend",
+      "summary": "Python, FastAPI, Flask, REST APIs, WebSockets, Pydantic, JWT authentication, SQLAlchemy, and production support."
+    },
+    {
+      "category": "Data & Async",
+      "summary": "PostgreSQL schema ownership, SQL, Redis queues, Celery workers, and OpenSearch SIEM log retrieval."
+    },
+    {
+      "category": "Applied AI",
+      "summary": "LLM APIs, RAG document ingestion, Qdrant/FAISS/ChromaDB vector retrieval, LangChain, embedding benchmarks, and PEFT/LoRA."
+    },
+    {
+      "category": "Deployment",
+      "summary": "Docker, Docker Compose, Linux/Ubuntu server operations, Tailscale, Nginx Proxy Manager, and Cloudflare."
+    }
+  ]
+}

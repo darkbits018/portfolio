@@ -1,0 +1,17 @@
+{
+  "order": 1,
+  "id": "co-host",
+  "title": "Co Host",
+  "status": "Prototype",
+  "draft": false,
+  "problem": "Keep a conversational AI livestream companion engaging chat while gaming/OBS load the main machine, controlled privately over text.",
+  "approach": "Private streamer console communicating over FastAPI and WebSockets with a React Native companion surface and keep-alive state.",
+  "image": "",
+  "stack": ["Python", "FastAPI", "WebSockets", "React Native"],
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/darkbits018/co-host"
+    }
+  ]
+}
