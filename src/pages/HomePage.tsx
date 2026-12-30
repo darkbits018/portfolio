@@ -285,9 +285,31 @@ export function HomePage() {
         </div>
 
         <div className="max-w-4xl border-t border-white/[0.08] pt-8 space-y-10">
-          <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
-            {ABOUT_SECTION.summary}
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <p className="md:col-span-8 text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
+              {ABOUT_SECTION.summary}
+            </p>
+
+            {ABOUT_SECTION.photo && (
+              <div className="md:col-span-4 flex md:justify-end">
+                <div className="relative w-44 sm:w-48 aspect-[4/5] overflow-hidden border border-white/10 bg-[#070A14]">
+                  <img
+                    src={ABOUT_SECTION.photo}
+                    alt={PORTFOLIO_PROFILE.name}
+                    className="h-full w-full object-cover object-top grayscale-[35%] contrast-[1.06] brightness-[0.94] transition-all duration-500 hover:grayscale-0 hover:brightness-100"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(3,4,10,0.78) 0%, rgba(3,4,10,0.12) 45%, rgba(3,4,10,0.22) 100%)',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="border-t border-white/[0.08] pt-8 space-y-6">
             <h3 className="font-cormorant text-3xl text-[#F1F5FB]">Capabilities</h3>
