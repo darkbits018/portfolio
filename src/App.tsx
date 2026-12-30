@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { CursorHalo } from './components/CursorHalo'
-import { LiquidChromeCanvas } from './components/LiquidChromeCanvas'
+import { PrismClusterCanvas } from './components/PrismClusterCanvas'
 import {
   CAPABILITIES,
   INDEPENDENT_BUILDS,
@@ -23,6 +23,13 @@ export function App() {
       scrollTrigger: { trigger: '.lc-hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
     })
 
+    // Dim the fixed 3D sculpture subtly once scrolling past the hero so long-form copy stays crisp
+    gsap.to('.lc-prism-backdrop', {
+      opacity: 0.42,
+      ease: 'none',
+      scrollTrigger: { trigger: '.lc-hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
+    })
+
     gsap.utils.toArray<HTMLElement>('.lc-chapter').forEach((el) => {
       gsap.from(el, {
         y: 32,
@@ -38,11 +45,11 @@ export function App() {
   return (
     <div
       ref={scopeRef}
-      className="min-h-screen bg-[#03040A] text-[#E4E9F2] font-inter antialiased selection:bg-[#9FB4FF] selection:text-[#03040A] overflow-x-clip relative"
+      className="min-h-screen bg-[#03040A] text-[#E4E9F2] font-inter antialiased selection:bg-[#BEF264] selection:text-[#03040A] overflow-x-clip relative"
     >
-      {/* Persistent Ambient Full-Viewport GLSL Liquid Chrome Backdrop */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <LiquidChromeCanvas />
+      {/* Persistent Full-Viewport Proper 3D Obsidian & Frosted-Glass Prism Cluster */}
+      <div className="lc-prism-backdrop fixed inset-0 z-0 pointer-events-none">
+        <PrismClusterCanvas />
       </div>
 
       {/* Asymmetric protective dark vignette so foreground typography always reads cleanly */}
@@ -51,7 +58,7 @@ export function App() {
         className="fixed inset-0 z-[1] pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 78% 24%, rgba(3,4,10,0.08) 0%, rgba(3,4,10,0.72) 48%, rgba(3,4,10,0.94) 82%), linear-gradient(to top, rgba(3,4,10,0.92) 0%, rgba(3,4,10,0.52) 55%, rgba(3,4,10,0.35) 100%)',
+            'radial-gradient(circle at 78% 30%, rgba(3,4,10,0.04) 0%, rgba(3,4,10,0.68) 46%, rgba(3,4,10,0.92) 80%), linear-gradient(to top, rgba(3,4,10,0.88) 0%, rgba(3,4,10,0.45) 55%, rgba(3,4,10,0.32) 100%)',
         }}
       />
 
@@ -80,7 +87,7 @@ export function App() {
             <a href="#practice" className="hidden sm:inline hover:text-[#E4E9F2] transition-colors">
               Capabilities
             </a>
-            <a href="#contact" className="hover:text-[#F4A6C8] transition-colors">
+            <a href="#contact" className="hover:text-[#BEF264] transition-colors">
               Links
             </a>
           </nav>
@@ -91,7 +98,7 @@ export function App() {
         {/* FULL-VIEWPORT HERO */}
         <section className="lc-hero min-h-[calc(100vh-5rem)] max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 pb-16 pt-16 flex flex-col justify-end">
           <div className="lc-hero-title max-w-2xl space-y-6">
-            <p className="text-sm font-medium text-[#9FB4FF]">
+            <p className="text-sm font-medium text-[#BEF264]">
               {PORTFOLIO_PROFILE.headline} · {PORTFOLIO_PROFILE.location}
             </p>
             <h1 className="font-cormorant font-normal text-5xl sm:text-7xl lg:text-[104px] leading-[0.94] tracking-[-0.03em] text-[#F1F5FB]">
@@ -103,7 +110,7 @@ export function App() {
             <div className="flex flex-wrap items-center gap-6 sm:gap-7 pt-2 text-sm">
               <a
                 href="#systems"
-                className="pb-1 border-b border-[#9FB4FF] text-[#F1F5FB] font-medium hover:text-[#9FB4FF] transition-colors"
+                className="pb-1 border-b border-[#BEF264] text-[#F1F5FB] font-medium hover:text-[#BEF264] transition-colors"
               >
                 Explore work
               </a>
@@ -141,7 +148,7 @@ export function App() {
           className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-24 md:py-28 space-y-12"
         >
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#F4A6C8]">
+            <p className="text-sm font-medium text-[#FF7A4D]">
               {PRODUCTION_EXPERIENCE.company}, {PRODUCTION_EXPERIENCE.period}
             </p>
             <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
@@ -160,15 +167,15 @@ export function App() {
                     aria-expanded={isOpen}
                     className="w-full text-left flex flex-wrap items-center justify-between gap-4 group cursor-pointer"
                   >
-                    <h3 className="font-cormorant text-3xl sm:text-5xl text-[#F1F5FB] group-hover:text-[#9FB4FF] transition-colors">
+                    <h3 className="font-cormorant text-3xl sm:text-5xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
                       {item.title}
                     </h3>
-                    <span className="inline-flex items-center gap-3 text-sm text-[#A8B3C9] group-hover:text-[#F4A6C8] transition-colors">
+                    <span className="inline-flex items-center gap-3 text-sm text-[#A8B3C9] group-hover:text-[#FF7A4D] transition-colors">
                       <span>{item.badge}</span>
                       {isOpen ? (
-                        <Minus className="w-4 h-4 text-[#9FB4FF]" />
+                        <Minus className="w-4 h-4 text-[#BEF264]" />
                       ) : (
-                        <Plus className="w-4 h-4 text-[#A8B3C9] group-hover:text-[#F4A6C8]" />
+                        <Plus className="w-4 h-4 text-[#A8B3C9] group-hover:text-[#FF7A4D]" />
                       )}
                     </span>
                   </button>
@@ -181,7 +188,7 @@ export function App() {
                       <p className="text-sm leading-relaxed text-[#B6C0D4] max-w-[60ch]">
                         {item.architecture}
                       </p>
-                      <p className="text-sm font-medium text-[#9FB4FF]">
+                      <p className="text-sm font-medium text-[#BEF264]">
                         {item.stack.join(', ')}
                       </p>
                     </div>
@@ -207,7 +214,7 @@ export function App() {
           className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 md:py-24 space-y-12"
         >
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#9FB4FF]">Independent lab</p>
+            <p className="text-sm font-medium text-[#BEF264]">Independent lab</p>
             <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
               Personal builds &amp; hardware
             </h2>
@@ -224,15 +231,15 @@ export function App() {
                     aria-expanded={isOpen}
                     className="w-full text-left flex flex-wrap items-center justify-between gap-4 group cursor-pointer"
                   >
-                    <h3 className="font-cormorant text-3xl sm:text-4xl text-[#F1F5FB] group-hover:text-[#F4A6C8] transition-colors">
+                    <h3 className="font-cormorant text-3xl sm:text-4xl text-[#F1F5FB] group-hover:text-[#FF7A4D] transition-colors">
                       {build.title}
                     </h3>
                     <span className="inline-flex items-center gap-3 text-sm text-[#A8B3C9] group-hover:text-[#E4E9F2] transition-colors">
                       <span>{build.status}</span>
                       {isOpen ? (
-                        <Minus className="w-4 h-4 text-[#F4A6C8]" />
+                        <Minus className="w-4 h-4 text-[#FF7A4D]" />
                       ) : (
-                        <Plus className="w-4 h-4 text-[#A8B3C9] group-hover:text-[#F4A6C8]" />
+                        <Plus className="w-4 h-4 text-[#A8B3C9] group-hover:text-[#FF7A4D]" />
                       )}
                     </span>
                   </button>
@@ -246,14 +253,14 @@ export function App() {
                         {build.approach}
                       </p>
                       <div className="flex flex-wrap items-center gap-5 text-sm pt-1">
-                        <span className="text-[#9FB4FF] font-medium">{build.stack.join(', ')}</span>
+                        <span className="text-[#BEF264] font-medium">{build.stack.join(', ')}</span>
                         {build.links?.map((link) => (
                           <a
                             key={link.url}
                             href={link.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="pb-0.5 border-b border-[#F4A6C8] text-[#F4A6C8] hover:text-white transition-colors"
+                            className="pb-0.5 border-b border-[#FF7A4D] text-[#FF7A4D] hover:text-white transition-colors"
                           >
                             {link.label}
                           </a>
@@ -273,7 +280,7 @@ export function App() {
           className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-10"
         >
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#F4A6C8]">Published articles</p>
+            <p className="text-sm font-medium text-[#FF7A4D]">Published articles</p>
             <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
               Technical writing
             </h2>
@@ -282,12 +289,12 @@ export function App() {
           <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {WRITING_ENTRIES.map((article) => (
               <article key={article.url} className="py-7 space-y-2">
-                <p className="text-xs text-[#9FB4FF]">{article.context}</p>
+                <p className="text-xs text-[#BEF264]">{article.context}</p>
                 <a
                   href={article.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-block font-cormorant text-2xl sm:text-3xl text-[#F1F5FB] hover:text-[#9FB4FF] transition-colors"
+                  className="inline-block font-cormorant text-2xl sm:text-3xl text-[#F1F5FB] hover:text-[#BEF264] transition-colors"
                 >
                   {article.title}
                 </a>
@@ -307,7 +314,7 @@ export function App() {
           <div className="max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {CAPABILITIES.map((cap) => (
               <div key={cap.category} className="space-y-2">
-                <h3 className="font-cormorant text-2xl text-[#9FB4FF]">{cap.category}</h3>
+                <h3 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h3>
                 <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
               </div>
             ))}

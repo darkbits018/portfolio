@@ -18,6 +18,7 @@ export interface WebGLSetupContext {
 
 export interface WebGLSceneLifecycle {
   update: (elapsed: number, delta: number, pointer: PointerState, scrollProgress: number) => void
+  renderFrame?: () => void
   onResize?: (width: number, height: number) => void
   dispose?: () => void
 }
@@ -32,7 +33,7 @@ interface WebGLStageProps {
 
 /**
  * Reusable Three.js stage with IntersectionObserver pausing, ResizeObserver,
- * smooth window-level pointer tracking, scroll progress tracking, and GPU cleanup.
+ * optional custom post-processing renderFrame, pointer damping, and GPU cleanup.
  */
 export function WebGLStage({
   className = '',
@@ -64,7 +65,7 @@ export function WebGLStage({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setSize(initialW, initialH)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.2
+    renderer.toneMappingExposure = 1.15
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.domElement.style.display = 'block'
     renderer.domElement.style.width = '100%'
@@ -133,7 +134,11 @@ export function WebGLStage({
       pointer.smoothY += (pointer.y - pointer.smoothY) * 0.08
 
       lifecycle.update(elapsed, delta, pointer, getScrollProgress())
-      renderer.render(scene, camera)
+      if (lifecycle.renderFrame) {
+        lifecycle.renderFrame()
+      } else {
+        renderer.render(scene, camera)
+      }
     }
 
     rafId = requestAnimationFrame(tick)

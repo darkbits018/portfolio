@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Subtle iridescent ambient halo following fine pointers smoothly without intercepting clicks.
+ * Subtle warm-amber and lime ambient halo following fine pointers smoothly without blocking clicks.
  */
 export function CursorHalo() {
   const haloRef = useRef<HTMLDivElement | null>(null)
@@ -42,10 +42,10 @@ export function CursorHalo() {
     <div
       ref={haloRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-10 h-[360px] w-[360px] rounded-full opacity-45 blur-3xl will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-10 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl will-change-transform"
       style={{
         background:
-          'radial-gradient(circle, rgba(159, 180, 255, 0.16) 0%, rgba(244, 166, 200, 0.08) 45%, transparent 72%)',
+          'radial-gradient(circle, rgba(255, 87, 51, 0.14) 0%, rgba(190, 242, 100, 0.08) 45%, transparent 72%)',
       }}
     />
   )
