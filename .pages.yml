@@ -48,9 +48,6 @@ content:
         label: About Me Summary
         type: text
         required: true
-      - name: aboutPhoto
-        label: About Portrait Photo (optional)
-        type: image
       - name: aboutInterests
         label: Outside Work / Interests
         type: string

@@ -90,7 +90,6 @@ export const PORTFOLIO_PROFILE = {
 
 export const ABOUT_SECTION = {
   summary: siteData.aboutSummary,
-  photo: siteData.aboutPhoto,
   interests: siteData.aboutInterests,
 }
 

@@ -285,32 +285,9 @@ export function HomePage() {
         </div>
 
         <div className="max-w-4xl border-t border-white/[0.08] pt-8 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <p className="md:col-span-8 text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
-              {ABOUT_SECTION.summary}
-            </p>
-
-            {ABOUT_SECTION.photo && (
-              <div className="md:col-span-4 flex md:justify-end">
-                <div className="relative w-52 sm:w-56 flex items-end justify-center">
-                  {/* Subtle ambient rim glow behind silhouette matching 3D prism */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-4 rounded-full blur-2xl opacity-55"
-                    style={{
-                      background:
-                        'radial-gradient(circle at 38% 35%, rgba(255,122,77,0.22) 0%, rgba(190,242,100,0.16) 52%, transparent 78%)',
-                    }}
-                  />
-                  <img
-                    src={ABOUT_SECTION.photo}
-                    alt={PORTFOLIO_PROFILE.name}
-                    className="relative z-10 w-full h-auto object-contain select-none contrast-[1.06] brightness-[0.92] saturate-[0.82] transition-all duration-500 hover:brightness-100 hover:saturate-100"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
+          <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
+            {ABOUT_SECTION.summary}
+          </p>
 
           <div className="border-t border-white/[0.08] pt-8 space-y-6">
             <h3 className="font-cormorant text-3xl text-[#F1F5FB]">Capabilities</h3>
