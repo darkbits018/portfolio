@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { PRODUCTION_EXPERIENCE } from '../data/portfolioData'
@@ -6,6 +6,8 @@ import { useLenisGsap } from '../hooks/useLenisGsap'
 
 export function WorkExperiencePage() {
   const scopeRef = useRef<HTMLDivElement | null>(null)
+  const headingWrapRef = useRef<HTMLDivElement | null>(null)
+  const companyHeadingRef = useRef<HTMLHeadingElement | null>(null)
 
   useLenisGsap(scopeRef, ({ gsap }) => {
     gsap.set('.lc-prism-backdrop', { opacity: 0.38 })
@@ -20,12 +22,37 @@ export function WorkExperiencePage() {
     })
   })
 
+  // Keep company name strictly single-line regardless of length or viewport width
+  useEffect(() => {
+    const wrap = headingWrapRef.current
+    const heading = companyHeadingRef.current
+    if (!wrap || !heading) return
+
+    const fitSingleLine = () => {
+      const maxFont = Math.min(72, Math.max(26, wrap.clientWidth * 0.065))
+      heading.style.fontSize = `${maxFont}px`
+      const available = wrap.clientWidth
+      const needed = heading.scrollWidth
+      if (needed > available && available > 0) {
+        const scaled = Math.max(14, Math.floor(maxFont * (available / needed) * 0.99))
+        heading.style.fontSize = `${scaled}px`
+      }
+    }
+
+    fitSingleLine()
+    document.fonts?.ready?.then(fitSingleLine)
+
+    const ro = new ResizeObserver(fitSingleLine)
+    ro.observe(wrap)
+    return () => ro.disconnect()
+  }, [])
+
   return (
     <div
       ref={scopeRef}
       className="max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-14 md:py-20 space-y-16"
     >
-      <div className="we-reveal space-y-6 max-w-3xl">
+      <div className="we-reveal space-y-6 w-full">
         <Link
           to="/"
           className="inline-flex items-center gap-2 text-sm text-[#A8B3C9] hover:text-[#BEF264] transition-colors"
@@ -34,12 +61,15 @@ export function WorkExperiencePage() {
           <span>Back to home</span>
         </Link>
 
-        <div className="space-y-3 pt-2">
+        <div ref={headingWrapRef} className="space-y-3 pt-2 w-full">
           <p className="text-sm font-medium text-[#FF7A4D]">Work Experience</p>
-          <h1 className="font-cormorant font-normal text-5xl sm:text-7xl leading-[0.96] tracking-[-0.025em] text-[#F1F5FB]">
+          <h1
+            ref={companyHeadingRef}
+            className="font-cormorant font-normal leading-[1.02] tracking-[-0.025em] text-[#F1F5FB] whitespace-nowrap"
+          >
             {PRODUCTION_EXPERIENCE.company}
           </h1>
-          <p className="text-base sm:text-lg text-[#A8B3C9]">
+          <p className="text-base sm:text-lg text-[#A8B3C9] max-w-3xl">
             {PRODUCTION_EXPERIENCE.role} · {PRODUCTION_EXPERIENCE.location} ·{' '}
             {PRODUCTION_EXPERIENCE.period}
           </p>
