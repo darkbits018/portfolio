@@ -75,9 +75,10 @@ function PortfolioLayout() {
         id="contact"
         className="relative z-20 border-t border-white/[0.08] max-w-[1340px] w-full mx-auto px-5 sm:px-8 md:px-14 py-12 flex flex-wrap items-center justify-between gap-6 text-sm text-[#A8B3C9]"
       >
-        <p className="font-cormorant text-xl text-[#F1F5FB]">
-          {PORTFOLIO_PROFILE.name}, {PORTFOLIO_PROFILE.headline}
-        </p>
+        <div className="space-y-1">
+          <p className="font-cormorant text-2xl text-[#F1F5FB]">{PORTFOLIO_PROFILE.name}</p>
+          <p className="text-sm text-[#A8B3C9]">{PORTFOLIO_PROFILE.headline}</p>
+        </div>
         <div className="flex flex-wrap items-center gap-7">
           <Link to="/work-experience" className="hover:text-[#FF7A4D] transition-colors">
             Work Experience
