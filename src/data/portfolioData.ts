@@ -49,7 +49,8 @@ export const PORTFOLIO_PROFILE = {
 } as const
 
 export const PRODUCTION_EXPERIENCE = {
-  company: 'Rayabhari Technologies',
+  company: 'Rayabhari Technologies Pvt. Ltd.',
+  location: 'Bengaluru, India',
   role: 'AI Backend Developer',
   period: 'Oct 2024 – Present',
   items: [
@@ -91,6 +92,13 @@ export const PRODUCTION_EXPERIENCE = {
         'Hands-on parameter-efficient fine-tuning experiments under constrained GPU budgets.',
     },
   ] satisfies EngineeringHighlight[],
+  earlierRole: {
+    title: 'Machine Learning Intern',
+    period: 'Sep – Oct 2023',
+    summary:
+      'Built a Flask inference backend integrated with a Flutter image-recognition application and TensorFlow image-processing pipeline.',
+    stack: ['Python', 'Flask', 'TensorFlow', 'Flutter'],
+  },
 }
 
 export const INDEPENDENT_BUILDS: PersonalProject[] = [

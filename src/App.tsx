@@ -2,18 +2,19 @@ import { useRef, useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { CursorHalo } from './components/CursorHalo'
 import { PrismClusterCanvas } from './components/PrismClusterCanvas'
+import { WorkExperienceModal } from './components/WorkExperienceModal'
 import {
   CAPABILITIES,
   INDEPENDENT_BUILDS,
   PORTFOLIO_PROFILE,
-  PRODUCTION_EXPERIENCE,
   WRITING_ENTRIES,
 } from './data/portfolioData'
 import { useLenisGsap } from './hooks/useLenisGsap'
 
 export function App() {
   const scopeRef = useRef<HTMLDivElement | null>(null)
-  const [expandedId, setExpandedId] = useState<string>(PRODUCTION_EXPERIENCE.items[0].id)
+  const [expandedId, setExpandedId] = useState<string>(INDEPENDENT_BUILDS[0].id)
+  const [workOpen, setWorkOpen] = useState(false)
 
   useLenisGsap(scopeRef, ({ gsap }) => {
     gsap.to('.lc-hero-title', {
@@ -75,9 +76,13 @@ export function App() {
           </a>
 
           <nav className="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm text-[#A8B3C9]">
-            <a href="#systems" className="hover:text-[#E4E9F2] transition-colors">
-              Systems
-            </a>
+            <button
+              type="button"
+              onClick={() => setWorkOpen(true)}
+              className="text-[#FF7A4D] hover:text-[#F1F5FB] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Work Experience
+            </button>
             <a href="#lab" className="hover:text-[#E4E9F2] transition-colors">
               Builds
             </a>
@@ -109,11 +114,18 @@ export function App() {
             </p>
             <div className="flex flex-wrap items-center gap-6 sm:gap-7 pt-2 text-sm">
               <a
-                href="#systems"
+                href="#lab"
                 className="pb-1 border-b border-[#BEF264] text-[#F1F5FB] font-medium hover:text-[#BEF264] transition-colors"
               >
-                Explore work
+                Explore builds
               </a>
+              <button
+                type="button"
+                onClick={() => setWorkOpen(true)}
+                className="pb-1 border-b border-[#FF7A4D] text-[#FF7A4D] font-medium hover:text-[#F1F5FB] hover:border-[#F1F5FB] transition-colors cursor-pointer"
+              >
+                Work Experience
+              </button>
               <a
                 href={PORTFOLIO_PROFILE.links.github}
                 target="_blank"
@@ -142,76 +154,10 @@ export function App() {
           </div>
         </section>
 
-        {/* BARE OPEN-SPACE PRODUCTION CHAPTER */}
-        <section
-          id="systems"
-          className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-24 md:py-28 space-y-12"
-        >
-          <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#FF7A4D]">
-              {PRODUCTION_EXPERIENCE.company}, {PRODUCTION_EXPERIENCE.period}
-            </p>
-            <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
-              Production backend &amp; applied AI
-            </h2>
-          </div>
-
-          <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {PRODUCTION_EXPERIENCE.items.map((item) => {
-              const isOpen = expandedId === item.id
-              return (
-                <article key={item.id} className="py-7">
-                  <button
-                    type="button"
-                    onClick={() => setExpandedId(isOpen ? '' : item.id)}
-                    aria-expanded={isOpen}
-                    className="w-full text-left flex flex-wrap items-center justify-between gap-4 group cursor-pointer"
-                  >
-                    <h3 className="font-cormorant text-3xl sm:text-5xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
-                      {item.title}
-                    </h3>
-                    <span className="inline-flex items-center gap-3 text-sm text-[#A8B3C9] group-hover:text-[#FF7A4D] transition-colors">
-                      <span>{item.badge}</span>
-                      {isOpen ? (
-                        <Minus className="w-4 h-4 text-[#BEF264]" />
-                      ) : (
-                        <Plus className="w-4 h-4 text-[#A8B3C9] group-hover:text-[#FF7A4D]" />
-                      )}
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="space-y-3 pt-4 pl-1">
-                      <p className="text-base leading-relaxed text-[#E4E9F2] max-w-[60ch]">
-                        {item.summary}
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#B6C0D4] max-w-[60ch]">
-                        {item.architecture}
-                      </p>
-                      <p className="text-sm font-medium text-[#BEF264]">
-                        {item.stack.join(', ')}
-                      </p>
-                    </div>
-                  )}
-                </article>
-              )
-            })}
-          </div>
-
-          <div className="max-w-3xl pt-2 grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {PRODUCTION_EXPERIENCE.highlights.map((h) => (
-              <div key={h.title} className="space-y-1.5">
-                <h4 className="font-cormorant text-2xl text-[#F1F5FB]">{h.title}</h4>
-                <p className="text-sm leading-relaxed text-[#A8B3C9]">{h.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* BARE OPEN-SPACE INDEPENDENT BUILDS CHAPTER */}
         <section
           id="lab"
-          className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 md:py-24 space-y-12"
+          className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-24 md:py-28 space-y-12"
         >
           <div className="max-w-2xl space-y-3">
             <p className="text-sm font-medium text-[#BEF264]">Independent lab</p>
@@ -330,6 +276,13 @@ export function App() {
           {PORTFOLIO_PROFILE.name}, {PORTFOLIO_PROFILE.headline}
         </p>
         <div className="flex flex-wrap items-center gap-7">
+          <button
+            type="button"
+            onClick={() => setWorkOpen(true)}
+            className="hover:text-[#FF7A4D] transition-colors cursor-pointer"
+          >
+            Work Experience
+          </button>
           <a
             href={PORTFOLIO_PROFILE.links.github}
             target="_blank"
@@ -356,6 +309,8 @@ export function App() {
           </a>
         </div>
       </footer>
+
+      <WorkExperienceModal open={workOpen} onClose={() => setWorkOpen(false)} />
     </div>
   )
 }
