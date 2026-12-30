@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Minus, Plus } from 'lucide-react'
+import { ArrowUpRight, Minus, Plus } from 'lucide-react'
 import {
   ABOUT_SECTION,
   CAPABILITIES,
@@ -52,6 +52,27 @@ export function HomePage() {
     return () => window.clearTimeout(timer)
   }, [hash])
 
+  const socials = [
+    {
+      name: 'GitHub',
+      handle: 'darkbits018',
+      note: 'Repositories, prototypes, and hardware tools',
+      url: PORTFOLIO_PROFILE.links.github,
+    },
+    {
+      name: 'LinkedIn',
+      handle: 'abhaygp',
+      note: 'Career timeline and professional background',
+      url: PORTFOLIO_PROFILE.links.linkedin,
+    },
+    {
+      name: 'DEV',
+      handle: 'holygrimm',
+      note: 'Technical write-ups and retrospective notes',
+      url: PORTFOLIO_PROFILE.links.dev,
+    },
+  ]
+
   return (
     <div ref={scopeRef}>
       {/* FULL-VIEWPORT HERO */}
@@ -79,14 +100,6 @@ export function HomePage() {
             >
               Work Experience
             </Link>
-            {PORTFOLIO_PROFILE.email && (
-              <a
-                href={`mailto:${PORTFOLIO_PROFILE.email}`}
-                className="text-[#A8B3C9] hover:text-[#F1F5FB] transition-colors"
-              >
-                {PORTFOLIO_PROFILE.email}
-              </a>
-            )}
             {PORTFOLIO_PROFILE.resumeUrl && (
               <a
                 href={PORTFOLIO_PROFILE.resumeUrl}
@@ -112,14 +125,6 @@ export function HomePage() {
               className="text-[#A8B3C9] hover:text-[#F1F5FB] transition-colors"
             >
               LinkedIn
-            </a>
-            <a
-              href={PORTFOLIO_PROFILE.links.dev}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#A8B3C9] hover:text-[#F1F5FB] transition-colors"
-            >
-              DEV
             </a>
           </div>
         </div>
@@ -198,6 +203,42 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* SOCIALS SECTION (ABOVE WRITING) */}
+      <section
+        id="socials"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-10"
+      >
+        <div className="max-w-2xl space-y-3">
+          <p className="text-sm font-medium text-[#BEF264]">Around the web</p>
+          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
+            Socials
+          </h2>
+        </div>
+
+        <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {socials.map((item) => (
+            <a
+              key={item.name}
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="py-6 flex flex-wrap items-center justify-between gap-4 group"
+            >
+              <div className="space-y-1">
+                <h3 className="font-cormorant text-3xl sm:text-4xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
+                  {item.name}
+                </h3>
+                <p className="text-sm text-[#A8B3C9]">{item.note}</p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm text-[#FF7A4D] group-hover:text-[#F1F5FB] transition-colors">
+                <span>@{item.handle}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* TECHNICAL WRITING */}
       <section
         id="writing"
@@ -230,6 +271,30 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* SHORT ABOUT ME (ABOVE CAPABILITIES) */}
+      <section
+        id="about"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-8"
+      >
+        <div className="max-w-2xl space-y-3">
+          <p className="text-sm font-medium text-[#FF7A4D]">{PORTFOLIO_PROFILE.name}</p>
+          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
+            About
+          </h2>
+        </div>
+
+        <div className="max-w-3xl border-t border-white/[0.08] pt-8 space-y-6">
+          <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
+            {ABOUT_SECTION.summary}
+          </p>
+          <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#A8B3C9]">
+            {ABOUT_SECTION.interests.map((interest) => (
+              <span key={interest}>{interest}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CAPABILITIES */}
       <section
         id="practice"
@@ -252,27 +317,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SHORT ABOUT ME */}
+      {/* CONTACT ME SECTION */}
       <section
-        id="about"
+        id="contact"
         className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-8"
       >
         <div className="max-w-2xl space-y-3">
-          <p className="text-sm font-medium text-[#FF7A4D]">{PORTFOLIO_PROFILE.name}</p>
+          <p className="text-sm font-medium text-[#FF7A4D]">Get in touch</p>
           <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
-            About
+            Contact
           </h2>
         </div>
 
-        <div className="max-w-3xl border-t border-white/[0.08] pt-8 space-y-6">
-          <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
-            {ABOUT_SECTION.summary}
+        <div className="max-w-3xl border-t border-white/[0.08] pt-8 space-y-5">
+          <p className="text-base leading-relaxed text-[#CBD4E6] max-w-[54ch]">
+            Open to conversations around Python backend engineering, applied AI systems, and
+            interesting hardware or software collaborations.
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#A8B3C9]">
-            {ABOUT_SECTION.interests.map((interest) => (
-              <span key={interest}>{interest}</span>
-            ))}
-          </div>
+          {PORTFOLIO_PROFILE.email && (
+            <a
+              href={`mailto:${PORTFOLIO_PROFILE.email}`}
+              className="inline-block font-cormorant text-3xl sm:text-5xl text-[#F1F5FB] border-b border-[#BEF264] pb-1 hover:text-[#BEF264] transition-colors"
+            >
+              {PORTFOLIO_PROFILE.email}
+            </a>
+          )}
         </div>
       </section>
     </div>

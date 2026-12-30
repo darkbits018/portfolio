@@ -53,14 +53,17 @@ function PortfolioLayout() {
             <Link to="/#writing" className="hover:text-[#E4E9F2] transition-colors">
               Writing
             </Link>
-            <Link to="/#practice" className="hidden md:inline hover:text-[#E4E9F2] transition-colors">
-              Capabilities
-            </Link>
             <Link to="/#about" className="hidden sm:inline hover:text-[#E4E9F2] transition-colors">
               About
             </Link>
+            <Link
+              to="/#practice"
+              className="hidden md:inline hover:text-[#E4E9F2] transition-colors"
+            >
+              Capabilities
+            </Link>
             <Link to="/#contact" className="hover:text-[#BEF264] transition-colors">
-              Links
+              Contact
             </Link>
           </nav>
         </div>
@@ -74,10 +77,7 @@ function PortfolioLayout() {
         </Routes>
       </main>
 
-      <footer
-        id="contact"
-        className="relative z-20 border-t border-white/[0.08] max-w-[1340px] w-full mx-auto px-5 sm:px-8 md:px-14 py-12 flex flex-wrap items-center justify-between gap-6 text-sm text-[#A8B3C9]"
-      >
+      <footer className="relative z-20 border-t border-white/[0.08] max-w-[1340px] w-full mx-auto px-5 sm:px-8 md:px-14 py-12 flex flex-wrap items-center justify-between gap-6 text-sm text-[#A8B3C9]">
         <div className="space-y-1">
           <p className="font-cormorant text-2xl text-[#F1F5FB]">{PORTFOLIO_PROFILE.name}</p>
           <p className="text-sm text-[#A8B3C9]">{PORTFOLIO_PROFILE.headline}</p>
