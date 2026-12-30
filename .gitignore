@@ -13,6 +13,10 @@
 /dist
 *.tsbuildinfo
 
+# cloudflare
+.wrangler
+.dev.vars*
+
 # misc
 .DS_Store
 .env.local
