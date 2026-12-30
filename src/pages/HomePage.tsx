@@ -6,13 +6,14 @@ import {
   CAPABILITIES,
   INDEPENDENT_BUILDS,
   PORTFOLIO_PROFILE,
-  WRITING_ENTRIES,
 } from '../data/portfolioData'
+import { useDevWriting } from '../hooks/useDevWriting'
 import { useLenisGsap } from '../hooks/useLenisGsap'
 
 export function HomePage() {
   const scopeRef = useRef<HTMLDivElement | null>(null)
   const [expandedId, setExpandedId] = useState<string>(INDEPENDENT_BUILDS[0]?.id ?? '')
+  const writingArticles = useDevWriting('holygrimm')
   const { hash } = useLocation()
 
   useLenisGsap(scopeRef, ({ gsap }) => {
@@ -253,7 +254,7 @@ export function HomePage() {
         </div>
 
         <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {WRITING_ENTRIES.map((article) => (
+          {writingArticles.map((article) => (
             <article key={article.url} className="py-7 space-y-2">
               <p className="text-xs text-[#BEF264]">{article.context}</p>
               <a
