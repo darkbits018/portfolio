@@ -203,37 +203,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SOCIALS SECTION (ABOVE WRITING) */}
+      {/* COMPACT SOCIALS STRIP (ABOVE WRITING) */}
       <section
         id="socials"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-10"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-10 space-y-5"
       >
-        <div className="max-w-2xl space-y-3">
-          <p className="text-sm font-medium text-[#BEF264]">Around the web</p>
-          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 max-w-3xl">
+          <h2 className="font-cormorant font-normal text-3xl sm:text-4xl leading-none tracking-tight text-[#F1F5FB]">
             Socials
           </h2>
+          <p className="text-xs text-[#BEF264]">Around the web</p>
         </div>
 
-        <div className="max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {socials.map((item) => (
+        <div className="max-w-3xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] border-y border-white/[0.08]">
+          {socials.map((item, idx) => (
             <a
               key={item.name}
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="py-6 flex flex-wrap items-center justify-between gap-4 group"
+              className={`py-4 flex items-center justify-between gap-3 group ${
+                idx === 0 ? 'sm:pr-6' : idx === 1 ? 'sm:px-6' : 'sm:pl-6'
+              }`}
             >
-              <div className="space-y-1">
-                <h3 className="font-cormorant text-3xl sm:text-4xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
+              <div>
+                <h3 className="font-cormorant text-2xl text-[#F1F5FB] group-hover:text-[#BEF264] transition-colors">
                   {item.name}
                 </h3>
-                <p className="text-sm text-[#A8B3C9]">{item.note}</p>
+                <p className="text-xs text-[#A8B3C9]">@{item.handle}</p>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm text-[#FF7A4D] group-hover:text-[#F1F5FB] transition-colors">
-                <span>@{item.handle}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
+              <ArrowUpRight className="w-4 h-4 text-[#FF7A4D] group-hover:text-[#F1F5FB] transition-colors shrink-0" />
             </a>
           ))}
         </div>
