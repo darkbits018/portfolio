@@ -214,8 +214,8 @@ export function HomePage() {
         id="socials"
         className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-8"
       >
-        <div className="max-w-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-white/[0.08] py-5">
-          <div className="flex items-center gap-3 shrink-0">
+        <div className="max-w-3xl flex flex-col gap-4 border-y border-white/[0.08] py-5">
+          <div className="flex items-baseline gap-3">
             <h2 className="font-cormorant text-2xl sm:text-3xl text-[#F1F5FB]">Socials</h2>
             <span className="text-xs text-[#A8B3C9]">Find me online</span>
           </div>
