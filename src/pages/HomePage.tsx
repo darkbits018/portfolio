@@ -272,10 +272,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT & CAPABILITIES */}
+      {/* ABOUT */}
       <section
         id="about"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-12"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-8"
       >
         <div className="max-w-2xl space-y-3">
           <p className="text-sm font-medium text-[#FF7A4D]">{PORTFOLIO_PROFILE.name}</p>
@@ -284,29 +284,15 @@ export function HomePage() {
           </h2>
         </div>
 
-        <div className="max-w-3xl border-t border-white/[0.08] pt-8 space-y-6">
+        <div className="max-w-4xl border-t border-white/[0.08] pt-8 space-y-10">
           <p className="text-base sm:text-lg leading-relaxed text-[#CBD4E6] max-w-[60ch]">
             {ABOUT_SECTION.summary}
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#A8B3C9]">
-            {ABOUT_SECTION.interests.map((interest) => (
-              <span key={interest}>{interest}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="max-w-4xl border-t border-white/[0.08] pt-10 space-y-8">
-          <div className="space-y-1">
-            <p className="text-xs font-medium text-[#BEF264]">Core stack</p>
-            <h3 className="font-cormorant font-normal text-3xl sm:text-4xl leading-none text-[#F1F5FB]">
-              Capabilities
-            </h3>
-          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {CAPABILITIES.map((cap) => (
               <div key={cap.category} className="space-y-2">
-                <h4 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h4>
+                <h3 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h3>
                 <p className="text-sm leading-relaxed text-[#A8B3C9]">{cap.summary}</p>
               </div>
             ))}
