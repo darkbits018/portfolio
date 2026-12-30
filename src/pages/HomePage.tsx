@@ -207,9 +207,16 @@ export function HomePage() {
       {/* CAPABILITIES */}
       <section
         id="practice"
-        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20"
+        className="lc-chapter max-w-[1340px] mx-auto px-5 sm:px-8 md:px-14 py-20 space-y-12"
       >
-        <div className="max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-sm font-medium text-[#BEF264]">Core stack</p>
+          <h2 className="font-cormorant font-normal text-4xl sm:text-6xl leading-none tracking-tight text-[#F1F5FB]">
+            Capabilities
+          </h2>
+        </div>
+
+        <div className="max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-white/[0.08] pt-10">
           {CAPABILITIES.map((cap) => (
             <div key={cap.category} className="space-y-2">
               <h3 className="font-cormorant text-2xl text-[#BEF264]">{cap.category}</h3>
